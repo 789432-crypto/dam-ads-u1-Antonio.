@@ -1,0 +1,3 @@
+P001;Tenis;Pista de tenis nº1;true
+P002;Pádel;Pista de pádel cubierta;true
+P003;Fútbol Sala;Pista interior;false

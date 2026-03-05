@@ -1,0 +1,4 @@
+S001;12345678A;Juan;Pérez;600111222;juan@example.com
+S002;87654321B;María;López;600333444;maria@example.com
+S003;11223344C;Carlos;García;600555666;carlos@example.com
+S020;55555555A;Antonio; Prueba; 600123123; antonio@example.com

@@ -1,0 +1,60 @@
+package modelo;
+
+public class Pista {
+
+    private final String idPista; // obligatorio, único, inmutable
+    private String deporte;
+    private String descripcion;
+    private boolean disponible;
+
+    public Pista(String idPista, String deporte, String descripcion, boolean disponible)
+            throws IdObligatorioException {
+
+        if (idPista == null || idPista.isBlank()) {
+            throw new IdObligatorioException("El id de la pista es obligatorio");
+        }
+
+        this.idPista = idPista;
+        this.deporte = deporte;
+        this.descripcion = descripcion;
+        this.disponible = disponible;
+    }
+
+    public String getIdPista() {
+        return idPista;
+    }
+
+    public String getDeporte() {
+        return deporte;
+    }
+
+    public void setDeporte(String deporte) {
+        this.deporte = deporte;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
+
+    @Override
+    public String toString() {
+        return idPista + ";" + deporte + ";" + descripcion + ";" + disponible;
+    }
+
+    public static Pista fromString(String linea) throws IdObligatorioException {
+        String[] p = linea.split(";");
+        return new Pista(p[0], p[1], p[2], Boolean.parseBoolean(p[3]));
+    }
+}
